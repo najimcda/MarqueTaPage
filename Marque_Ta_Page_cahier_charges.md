@@ -318,7 +318,13 @@ Cette page permet de consulter les alertes concernant les emprunts dont la date 
 
 ### 4.3. Flux de navigation
 
-Les principaux parcours utilisateurs sont les suivants : **Parcours 1 -- Inscription et connexion** Lancement de l'application → Inscription ou Connexion → Accueil. **Parcours 2 -- Consulter sa collection** Accueil → Ma collection → Liste des livres → Sélection d'un livre → Détail. **Parcours 3 -- Ajouter un livre** Accueil → Ma collection → Ajouter un livre → Remplir le formulaire → Enregistrer → Retour à la collection. **Parcours 4 -- Modifier un livre** Accueil → Ma collection → Sélection d'un livre → Modifier → Enregistrer les modifications. **Parcours 5 -- Supprimer un livre** Accueil → Ma collection → Sélection d'un livre → Supprimer → Confirmation. **Parcours 6 -- Ajouter un emprunt** Accueil → Mes emprunts → Ajouter un emprunt → Remplir le formulaire → Enregistrer → Retour aux emprunts. **Parcours 7 -- Enregistrer un retour** Accueil → Mes emprunts → Sélection d'un emprunt → Enregistrer le retour → Confirmation. **Parcours 8 -- Consulter les notifications** Accueil → Notifications → Liste des alertes → Consultation d'une alerte.
+Les principaux parcours utilisateurs sont les suivants : 
+**Parcours 1 -- Inscription et connexion** Lancement de l'application → Inscription ou Connexion → Accueil.  
+**Parcours 2 -- Consulter sa collection** Accueil → Ma collection → Liste des livres → Sélection d'un livre → Détail.  
+**Parcours 3 -- Ajouter un livre** Accueil → Ma collection → Ajouter un livre → Remplir le formulaire → Enregistrer → Retour à la collection.  
+**Parcours 4 -- Modifier un livre** Accueil → Ma collection → Sélection d'un livre → Modifier → Enregistrer les modifications.   **Parcours 5 -- Supprimer un livre** Accueil → Ma collection → Sélection d'un livre → Supprimer → Confirmation.   
+**Parcours 6 -- Ajouter un emprunt** Accueil → Mes emprunts → Ajouter un emprunt → Remplir le formulaire → Enregistrer → Retour aux emprunts.   
+**Parcours 7 -- Enregistrer un retour** Accueil → Mes emprunts → Sélection d'un emprunt → Enregistrer le retour → Confirmation.  **Parcours 8 -- Consulter les notifications** Accueil → Notifications → Liste des alertes → Consultation d'une alerte.  
 
 ## 5. Description fonctionnelle
 
@@ -548,13 +554,73 @@ temps le permet.
 
 ### 5.2. User Stories
 
-### EPIC 1 — Authentification et gestion du compte | ID \| User Story \| Priorité \| \|---\|---\|---\| | US01 \| En tant que nouvel utilisateur, je souhaite créer un compte afin d'accéder à l'application. \| Critique \| | US02 \| En tant qu'utilisateur, je souhaite me connecter avec mon adresse e-mail et mon mot de passe afin d'accéder à mon espace personnel. \| Critique \| | US03 \| En tant qu'utilisateur, je souhaite me déconnecter afin de sécuriser mon compte. \| Moyenne \| | US04 \| En tant qu'utilisateur, je souhaite que mes données soient accessibles uniquement depuis mon compte afin de préserver leur confidentialité. \| Critique \| ### EPIC 2 — Gestion de ma collection | ID \| User Story \| Priorité \| \|---\|---\|---\| | US05 \| En tant qu'utilisateur, je souhaite consulter ma collection afin de connaître les livres que je possède. \| Critique \| | US06 \| En tant qu'utilisateur, je souhaite consulter le détail d'un livre afin de retrouver ses informations. \| Moyenne \| | US07 \| En tant qu'utilisateur, je souhaite rechercher un livre par titre ou auteur afin de le retrouver rapidement. \| Moyenne \| | US08 \| En tant qu'utilisateur, je souhaite ajouter un livre à ma collection afin de compléter ma bibliothèque personnelle. \| Critique \| | US09 \| En tant qu'utilisateur, je souhaite modifier les informations d'un livre afin de corriger ou actualiser ses données. \| Moyenne \| | US10 \| En tant qu'utilisateur, je souhaite supprimer un livre afin de retirer un ouvrage de ma collection. \| Moyenne \| ### EPIC 3 — Gestion de mes emprunts | ID \| User Story \| Priorité \| \|---\|---\|---\| | US11 \| En tant qu'utilisateur, je souhaite enregistrer un emprunt en renseignant les informations du livre et les dates afin de suivre mes prêts. \| Critique \| | US12 \| En tant qu'utilisateur, je souhaite consulter mes emprunts en cours afin de savoir quels livres je dois rendre. \| Critique \| | US13 \| En tant qu'utilisateur, je souhaite consulter le détail d'un emprunt afin de retrouver ses informations. \| Moyenne \| | US14 \| En tant qu'utilisateur, je souhaite modifier les informations d'un emprunt afin de corriger une erreur ou actualiser sa date de retour. \| Bas \| | US15 \| En tant qu'utilisateur, je souhaite enregistrer le retour d'un livre afin de mettre à jour le statut de mon emprunt. \| Critique \| ### EPIC 4 — Notifications | ID \| User Story \| Priorité \| \|---\|---\|---\| | US16 \| En tant qu'utilisateur, je souhaite recevoir une alerte avant la date prévue de retour afin de ne pas oublier de rendre un livre. \| Moyenne \| | US17 \| En tant qu'utilisateur, je souhaite consulter mes notifications afin de connaître les retours à venir. \| Moyenne \| ## 6. Modèle de données prévisionnel
+### EPIC 1 — Authentification et gestion du compte    
+| ID \| User Story \| Priorité \|  
+\|---\|---\|---\|    
+| US01 \| En tant que nouvel utilisateur, je souhaite créer un compte afin d'accéder à l'application. \| Critique \|  
+| US02 \| En tant qu'utilisateur, je souhaite me connecter avec mon adresse e-mail et mon mot de passe afin d'accéder à mon espace personnel. \| Critique \|  
+| US03 \| En tant qu'utilisateur, je souhaite me déconnecter afin de sécuriser mon compte. \| Moyenne \|  
+| US04 \| En tant qu'utilisateur, je souhaite que mes données soient accessibles uniquement depuis mon compte afin de préserver leur confidentialité. \| Critique \| 
+
+### EPIC 2 — Gestion de ma collection   
+| ID \| User Story \| Priorité \|  
+\|---\|---\|---\|  
+| US05 \| En tant qu'utilisateur, je souhaite consulter ma collection afin de connaître les livres que je possède. \| Critique \|  
+| US06 \| En tant qu'utilisateur, je souhaite consulter le détail d'un livre afin de retrouver ses informations. \| Moyenne \|  
+| US07 \| En tant qu'utilisateur, je souhaite rechercher un livre par titre ou auteur afin de le retrouver rapidement. \| Moyenne \|    
+| US08 \| En tant qu'utilisateur, je souhaite ajouter un livre à ma collection afin de compléter ma bibliothèque personnelle. \| Critique \|  
+| US09 \| En tant qu'utilisateur, je souhaite modifier les informations d'un livre afin de corriger ou actualiser ses données. \| Moyenne \|  
+| US10 \| En tant qu'utilisateur, je souhaite supprimer un livre afin de retirer un ouvrage de ma collection. \| Moyenne \|   
+
+### EPIC 3 — Gestion de mes emprunts  
+| ID \| User Story \| Priorité \|  
+\|---\|---\|---\|  
+| US11 \| En tant qu'utilisateur, je souhaite enregistrer un emprunt en renseignant les informations du livre et les dates afin de suivre mes prêts. \| Critique \|  
+| US12 \| En tant qu'utilisateur, je souhaite consulter mes emprunts en cours afin de savoir quels livres je dois rendre. \| Critique \|  
+| US13 \| En tant qu'utilisateur, je souhaite consulter le détail d'un emprunt afin de retrouver ses informations. \| Moyenne \|     | US14 \| En tant qu'utilisateur, je souhaite modifier les informations d'un emprunt afin de corriger une erreur ou actualiser sa date de retour. \| Bas \|  
+| US15 \| En tant qu'utilisateur, je souhaite enregistrer le retour d'un livre afin de mettre à jour le statut de mon emprunt. \| Critique \|  
+### EPIC 4 — Notifications   
+| ID \| User Story \| Priorité \|  
+\|---\|---\|---\|  
+| US16 \| En tant qu'utilisateur, je souhaite recevoir une alerte avant la date prévue de retour afin de ne pas oublier de rendre un livre. \| Moyenne \|  
+| US17 \| En tant qu'utilisateur, je souhaite consulter mes notifications afin de connaître les retours à venir. \| Moyenne \|    
+## 6. Modèle de données prévisionnel
 
 ### 6.1. Présentation des entités
 
 Le système reposera sur trois entités principales : `User`, `Book` et `Borrow`.
 
-### Entité `User` (Utilisateur) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | email \| String \| Adresse e-mail \| | firstname \| String \| Prénom \| | lastname \| String \| Nom \| | password \| String \| Mot de passe haché \| ### Entité `Book` (Livre) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | title \| String \| Titre du livre \| | author \| String \| Auteur \| | isbn \| String \| ISBN facultatif \| | publisher \| String \| Éditeur facultatif \| | publicationYear \| Integer \| Année de publication \| | userId \| Long \| Référence vers l'utilisateur \| ### Entité `Borrowed` (Emprunt) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | title \| String \| Titre du livre \| | author \| String \| Auteur \| | borrowDate \| LocalDate \| Date d'emprunt \| | dueDate \| LocalDate \| Date prévue de retour \| | returnDate \| LocalDate \| Date effective de retour, facultative \| | status \| Enum \| `BORROWED` ou `RETURNED` \| | userId \| Long \| Référence vers l'utilisateur \|
+### Entité `User` (Utilisateur)  
+| Attribut \| Type \| Description \|  
+\|---\|---\|---\|  
+| id \| Long \| Identifiant unique \|  
+| email \| String \| Adresse e-mail \|  
+| firstname \| String \| Prénom \|  
+| lastname \| String \| Nom \|  
+| password \| String \| Mot de passe haché \|  
+
+### Entité `Book` (Livre)  
+| Attribut \| Type \| Description \|  
+\|---\|---\|---\|  
+| id \| Long \| Identifiant unique \|  
+| title \| String \| Titre du livre \|  
+| author \| String \| Auteur \|  
+| isbn \| String \| ISBN facultatif \|  
+| publisher \| String \| Éditeur facultatif \|  
+| publicationYear \| Integer \| Année de publication \|  
+| userId \| Long \| Référence vers l'utilisateur \|  
+
+### Entité `Borrowed` (Emprunt)  
+| Attribut \| Type \| Description \|  
+\|---\|---\|---\|  
+| id \| Long \| Identifiant unique \|  
+| title \| String \| Titre du livre \|  
+| author \| String \| Auteur \|  
+| borrowDate \| LocalDate \| Date d'emprunt \|  
+| dueDate \| LocalDate \| Date prévue de retour \|  
+| returnDate \| LocalDate \| Date effective de retour, facultative \|  
+| status \| Enum \| `BORROWED` ou `RETURNED` \|  
+| userId \| Long \| Référence vers l'utilisateur \|  
 
 ### 6.2. Relations entre les entités
 
