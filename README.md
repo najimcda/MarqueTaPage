@@ -20,5 +20,21 @@ Laissez le build se faire et normalement, si tout va bien, vous pourrez accéder
 
 En ce qui concerne la partie Flutter, on peut utiliser ```flutter doctor```. Il nous dira si tout est bon pour pouvoir lancer le projet. On peut installer les dépendances grâce à la commande ```flutter pub get```.
 
-Pour voir si le backend fonctionne : en se plaçant dans src/main/java/com.marquetapage/BackendApplication, lancez le build avec la petite flèche verte en haut.
 
+### Développement avec IntelliJ
+
+Pour bénéficier de l'autocomplétion, de l'analyse du code et du débogage Flutter/Dart, il faut installer Flutter localement.
+
+Installation : https://docs.flutter.dev/get-started/install
+
+Configurer ensuite le chemin du SDK Flutter dans :
+
+Settings > Languages & Frameworks > Flutter
+
+Mettez votre chemin d'accès, mais le SDK est normalement ici : \flutter\bin
+
+Configurer ensuite le chemin du SDK de Dart dans :
+
+Settings > Languages & Frameworks > Dart
+
+Mettez votre chemin d'accès, mais le SDK est normalement ici : flutter\flutter\bin\cache\dart-sdk
