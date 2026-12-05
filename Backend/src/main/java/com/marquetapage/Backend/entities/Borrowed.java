@@ -27,11 +27,9 @@ public class Borrowed {
   private LocalDateTime borrowDate;
 
   @Column(nullable = false)
-  @CreationTimestamp
   private LocalDateTime dueDate;
 
   @Column(nullable = false)
-  @CreationTimestamp
   private LocalDateTime returnDate;
 
   @Column(length = 20,  nullable = false)

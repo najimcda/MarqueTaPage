@@ -1,6 +1,8 @@
 package com.marquetapage.Backend.entities;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -32,8 +34,10 @@ public class Book {
   @CreationTimestamp
   private LocalDateTime publicationYear;
 
-  @OneToMany(mappedBy="book")
+  @ManyToOne(optional = false)
   @JoinColumn(nullable = false)
   private User user;
+
+
 
 }

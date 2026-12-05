@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
@@ -26,5 +29,11 @@ public class User {
   @Column(nullable = false)
   private String password;
 
+  @OneToMany(mappedBy="user")
+  @JoinColumn(nullable = false)
+  private List<Book> books = new ArrayList<>();
 
+  @OneToMany(mappedBy="user")
+  @JoinColumn(nullable = false)
+  private List<Borrowed> borrowings = new ArrayList<>();
 }
