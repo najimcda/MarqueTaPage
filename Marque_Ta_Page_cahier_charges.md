@@ -324,13 +324,13 @@ Les principaux parcours utilisateurs sont les suivants : **Parcours 1 -- Inscrip
 
 L'application repose sur quatre grands ensembles fonctionnels :
 
-## 1. Authentification et gestion du compte.
+- 1. Authentification et gestion du compte.
 
-## 2. Gestion de la collection personnelle.
+- 2. Gestion de la collection personnelle.
 
-## 3. Gestion des emprunts.
+- 3. Gestion des emprunts.
 
-## 4. Gestion des notifications.
+- 4. Gestion des notifications.
 
 ### 5.1. Description détaillée des fonctionnalités
 
@@ -554,7 +554,9 @@ temps le permet.
 
 Le système reposera sur trois entités principales : `User`, `Book` et `Borrow`.
 
-### Entité `User` (Utilisateur) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | email \| String \| Adresse e-mail \| | password \| String \| Mot de passe haché \| ### Entité `Book` (Livre) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | title \| String \| Titre du livre \| | author \| String \| Auteur \| | isbn \| String \| ISBN facultatif \| | publisher \| String \| Éditeur facultatif \| | publicationYear \| Integer \| Année de publication \| | userId \| Long \| Référence vers l'utilisateur \| ### Entité `Borrowed` (Emprunt) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | title \| String \| Titre du livre \| | author \| String \| Auteur \| | borrowDate \| LocalDate \| Date d'emprunt \| | dueDate \| LocalDate \| Date prévue de retour \| | returnDate \| LocalDate \| Date effective de retour, facultative \| | status \| Enum \| `BORROWED` ou `RETURNED` \| | userId \| Long \| Référence vers l'utilisateur \| ### 6.2. Relations entre les entités
+### Entité `User` (Utilisateur) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | email \| String \| Adresse e-mail \| | firstname \| String \| Prénom \| | lastname \| String \| Nom \| | password \| String \| Mot de passe haché \| ### Entité `Book` (Livre) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | title \| String \| Titre du livre \| | author \| String \| Auteur \| | isbn \| String \| ISBN facultatif \| | publisher \| String \| Éditeur facultatif \| | publicationYear \| Integer \| Année de publication \| | userId \| Long \| Référence vers l'utilisateur \| ### Entité `Borrowed` (Emprunt) | Attribut \| Type \| Description \| \|---\|---\|---\| | id \| Long \| Identifiant unique \| | title \| String \| Titre du livre \| | author \| String \| Auteur \| | borrowDate \| LocalDate \| Date d'emprunt \| | dueDate \| LocalDate \| Date prévue de retour \| | returnDate \| LocalDate \| Date effective de retour, facultative \| | status \| Enum \| `BORROWED` ou `RETURNED` \| | userId \| Long \| Référence vers l'utilisateur \|
+
+### 6.2. Relations entre les entités
 
 Les relations sont les suivantes :
 
