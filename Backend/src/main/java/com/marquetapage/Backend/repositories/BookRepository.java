@@ -1,4 +1,4 @@
-package com.marquetapage.Backend.Repository;
+package com.marquetapage.Backend.repositories;
 
 import com.marquetapage.Backend.entities.Book;
 import com.marquetapage.Backend.entities.User;
