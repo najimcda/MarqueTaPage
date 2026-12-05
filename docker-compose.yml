@@ -20,8 +20,9 @@ services:
   back:
     build: ./Backend
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/marquetapage
-      DB_PASSWORD: ${DB_PASSWORD}
+        SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/marquetapage
+        SPRING_DATASOURCE_USERNAME: marquetapage
+        SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
     depends_on:
       db:
         condition: service_healthy
