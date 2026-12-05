@@ -38,3 +38,10 @@ Configurer ensuite le chemin du SDK de Dart dans :
 Settings > Languages & Frameworks > Dart
 
 Mettez votre chemin d'accès, mais le SDK est normalement ici : flutter\flutter\bin\cache\dart-sdk
+
+### Étape 2 : Lancer l'application (toujours en partie développement):
+
+Vous pouvez connaître les différents navigateurs ou émulateurs compatibles avec la commande : ```flutter devices```
+
+Pour lancer Flutter sur un navigateur tel que Chrome, il suffit d'utiliser la commande suivante : ```flutter run -d chrome```.
+Si vous avez un émulateur Android vous pouvez le lancer avec ```flutter run -d <nomEmulateur>```.
