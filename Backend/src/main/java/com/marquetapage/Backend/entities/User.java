@@ -30,10 +30,8 @@ public class User {
   private String password;
 
   @OneToMany(mappedBy="user")
-  @JoinColumn(nullable = false)
-  private List<Book> books = new ArrayList<>();
+  private List<Book> books;
 
   @OneToMany(mappedBy="user")
-  @JoinColumn(nullable = false)
-  private List<Borrowed> borrowings = new ArrayList<>();
+  private List<Borrowed> borrowings;
 }

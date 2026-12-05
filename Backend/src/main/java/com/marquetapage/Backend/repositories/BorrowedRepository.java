@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface BorrowedRepository extends JpaRepository<Borrowed, Long> {
-    List<Borrowed> findByUserAndReturnedAtIsNullOrderByDueAtAsc(User user);
+    List<Borrowed> findByUserAndReturnDateIsNullOrderByDueDateAsc(User user);
 
     Optional<Borrowed> findByIdAndUser(Long id, User user);
 
-    List<Borrowed> findByUserAndReturnedAtIsNullAndDueAtLessThanEqual(User user, LocalDate date);
+    List<Borrowed> findByUserAndReturnDateIsNullAndDueDateLessThanEqual(User user, LocalDate date);
 }
