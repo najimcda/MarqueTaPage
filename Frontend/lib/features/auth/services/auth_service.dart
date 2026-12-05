@@ -21,4 +21,19 @@ class AuthService {
 
     return true;
   }
+
+  Future<bool> login({
+    required String email,
+    required String password,
+  }) async {
+    await Future.delayed(const Duration(milliseconds: 500));
+
+    final normalizedEmail = email.trim().toLowerCase();
+
+    if (!_users.containsKey(normalizedEmail)) {
+      return false;
+    }
+
+    return _users[normalizedEmail] == password;
+  }
 }

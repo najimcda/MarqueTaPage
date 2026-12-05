@@ -1,3 +1,4 @@
+import 'package:marquetapage/features/auth/screens/login.screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:marquetapage/core/theme/app.colors.dart';
@@ -166,7 +167,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                     TextButton(
                       onPressed: () {
-                        // Navigation vers la connexion à venir.
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const LoginScreen(),
+                          ),
+                        );
                       },
                       child: const Text(
                         'Déjà un compte ? Se connecter',
