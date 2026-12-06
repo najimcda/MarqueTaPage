@@ -1,6 +1,7 @@
-
 import 'package:marquetapage/core/theme/app.colors.dart';
 import 'package:marquetapage/features/books/screens/book_form.dart';
+import 'package:marquetapage/features/borrowed/models/borrowed.dart';
+import 'package:marquetapage/features/borrowed/services/borrowed_services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/book.dart';
@@ -8,7 +9,9 @@ import '../services/book_service.dart';
 import '../../auth/services/auth_service.dart';
 
 class BookListScreen extends StatefulWidget {
-  const BookListScreen({super.key});
+  final void Function()? onOpenAlerts;
+
+  const BookListScreen({super.key, this.onOpenAlerts});
 
   @override
   State<BookListScreen> createState() => _BookListScreenState();
@@ -17,10 +20,12 @@ class BookListScreen extends StatefulWidget {
 class _BookListScreenState extends State<BookListScreen> {
   final BookService _bookService = BookService();
   final AuthService _authService = AuthService();
+  final BorrowedService _borrowedService = BorrowedService();
   final TextEditingController _searchController = TextEditingController();
 
   String? _firstName;
   List<Book> _books = [];
+  List<Borrowed> _alerts = [];
   bool _isLoading = true;
   String? _errorMessage;
 
@@ -28,12 +33,23 @@ class _BookListScreenState extends State<BookListScreen> {
   void initState() {
     super.initState();
     _loadBooks();
+    _loadAlerts();
   }
 
   @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadAlerts() async {
+    try {
+      final alerts = await _borrowedService.upcoming();
+      if (!mounted) return;
+      setState(() => _alerts = alerts);
+    } catch (_) {
+      // Les alertes ne doivent jamais bloquer l'accueil.
+    }
   }
 
   Future<void> _loadBooks({String search = ''}) async {
@@ -67,15 +83,13 @@ class _BookListScreenState extends State<BookListScreen> {
   }
 
   Future<void> _searchBooks(String value) async {
-    setState(() {
-    });
+    setState(() {});
 
     await _loadBooks(search: value);
 
     if (!mounted) return;
 
-    setState(() {
-    });
+    setState(() {});
   }
 
   Future<void> _showBookDetails(Book selectedBook) async {
@@ -319,6 +333,39 @@ class _BookListScreenState extends State<BookListScreen> {
     );
   }
 
+  Widget _alertBanner() {
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: widget.onOpenAlerts,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: AppColors.coral,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.notifications_active, color: Colors.white),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                _alerts.length == 1
+                    ? '1 emprunt à rendre bientôt'
+                    : '${_alerts.length} emprunts à rendre bientôt',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: Colors.white),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -340,10 +387,7 @@ class _BookListScreenState extends State<BookListScreen> {
                   children: [
                     Text(
                       'Bonjour ${_firstName ?? ''} !',
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineMedium
-                          ?.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                         color: AppColors.coral,
                         fontWeight: FontWeight.bold,
                       ),
@@ -372,15 +416,16 @@ class _BookListScreenState extends State<BookListScreen> {
                         ),
                       ),
                     ),
+                    if (_alerts.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      _alertBanner(),
+                    ],
                   ],
                 ),
               ),
-
               Expanded(
                 child: _isLoading
-                    ? const Center(
-                  child: CircularProgressIndicator(),
-                )
+                    ? const Center(child: CircularProgressIndicator())
                     : _errorMessage != null
                     ? Center(
                   child: Padding(
@@ -401,12 +446,7 @@ class _BookListScreenState extends State<BookListScreen> {
                   ),
                 )
                     : GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(
-                    16,
-                    16,
-                    16,
-                    90,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
                   gridDelegate:
                   SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: crossAxisCount,
@@ -437,11 +477,8 @@ class _BookListScreenState extends State<BookListScreen> {
                                   book.cover!,
                                   width: double.infinity,
                                   fit: BoxFit.contain,
-                                  errorBuilder: (
-                                      context,
-                                      error,
-                                      stackTrace,
-                                      ) {
+                                  errorBuilder: (context,
+                                      error, stackTrace) {
                                     return const Center(
                                       child: Icon(
                                         Icons.menu_book,
@@ -456,8 +493,8 @@ class _BookListScreenState extends State<BookListScreen> {
                                   child: Icon(
                                     Icons.menu_book,
                                     size: 48,
-                                    color: AppColors
-                                        .background,
+                                    color:
+                                    AppColors.background,
                                   ),
                                 ),
                               ),
@@ -475,8 +512,7 @@ class _BookListScreenState extends State<BookListScreen> {
                                     overflow:
                                     TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      color:
-                                      AppColors.background,
+                                      color: AppColors.background,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -487,8 +523,7 @@ class _BookListScreenState extends State<BookListScreen> {
                                     overflow:
                                     TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      color:
-                                      AppColors.background,
+                                      color: AppColors.background,
                                     ),
                                   ),
                                 ],
@@ -509,9 +544,7 @@ class _BookListScreenState extends State<BookListScreen> {
         onPressed: () async {
           final result = await Navigator.push<bool>(
             context,
-            MaterialPageRoute(
-              builder: (_) => const BookFormScreen(),
-            ),
+            MaterialPageRoute(builder: (_) => const BookFormScreen()),
           );
 
           if (result == true) {

@@ -21,6 +21,13 @@ public class BorrowedController {
         return service.getCollection().stream().map(this::toResponse).toList();
     }
 
+    // Alertes : emprunts non rendus dont l'échéance est proche ou dépassée.
+    // Doit rester AVANT "/{id}".
+    @GetMapping("/upcoming")
+    public List<BorrowedResponse> upcoming() {
+        return service.upcoming().stream().map(this::toResponse).toList();
+    }
+
     @GetMapping("/{id}")
     public BorrowedResponse get(@PathVariable Long id) {
         return toResponse(service.get(id));
