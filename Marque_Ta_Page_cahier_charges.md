@@ -322,7 +322,7 @@ Les principaux parcours utilisateurs sont les suivants :
 **Parcours 1 -- Inscription et connexion** Lancement de l'application → Inscription ou Connexion → Accueil.  
 **Parcours 2 -- Consulter sa collection** Accueil → Ma collection → Liste des livres → Sélection d'un livre → Détail.  
 **Parcours 3 -- Ajouter un livre** Accueil → Ma collection → Ajouter un livre → Remplir le formulaire → Enregistrer → Retour à la collection.  
-**Parcours 4 -- Modifier un livre** Accueil → Ma collection → Sélection d'un livre → Modifier → Enregistrer les modifications.   **Parcours 5 -- Supprimer un livre** Accueil → Ma collection → Sélection d'un livre → Supprimer → Confirmation.   
+**Parcours 4 -- Modifier un livre** Accueil → Ma collection → Sélection d'un livre → Modifier → Enregistrer les modifications.     **Parcours 5 -- Supprimer un livre** Accueil → Ma collection → Sélection d'un livre → Supprimer → Confirmation.   
 **Parcours 6 -- Ajouter un emprunt** Accueil → Mes emprunts → Ajouter un emprunt → Remplir le formulaire → Enregistrer → Retour aux emprunts.   
 **Parcours 7 -- Enregistrer un retour** Accueil → Mes emprunts → Sélection d'un emprunt → Enregistrer le retour → Confirmation.  **Parcours 8 -- Consulter les notifications** Accueil → Notifications → Liste des alertes → Consultation d'une alerte.  
 
@@ -604,7 +604,8 @@ Le système reposera sur trois entités principales : `User`, `Book` et `Borrow`
 \|---\|---\|---\|  
 | id \| Long \| Identifiant unique \|  
 | title \| String \| Titre du livre \|  
-| author \| String \| Auteur \|  
+| author \| String \| Auteur \| 
+| cover \| String \| Couverture facultatif \|  
 | isbn \| String \| ISBN facultatif \|  
 | publisher \| String \| Éditeur facultatif \|  
 | publicationYear \| Integer \| Année de publication \|  
