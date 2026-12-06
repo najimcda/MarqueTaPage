@@ -1,13 +1,11 @@
 package com.marquetapage.Backend.entities;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -21,6 +19,9 @@ public class Book {
   @Column(nullable = false)
   private String title;
 
+  @Column
+  private String cover;
+
   @Column(nullable = false)
   private String author;
 
@@ -30,8 +31,7 @@ public class Book {
   @Column
   private String publisher;
 
-  @Column(nullable = false)
-  @CreationTimestamp
+  @Column
   private LocalDateTime publicationYear;
 
   @ManyToOne(optional = false)
