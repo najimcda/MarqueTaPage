@@ -174,7 +174,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
-// Écran d'accueil temporaire, en attendant la création de la vraie page d'accueil.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -183,6 +182,22 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Marque ta Page'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Se déconnecter',
+            onPressed: () {
+              AuthService().logout();
+
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(
+                  builder: (_) => const LoginScreen(),
+                ),
+                    (route) => false,
+              );
+            },
+          ),
+        ],
       ),
       body: const Center(
         child: Text('Bienvenue dans ta bibliothèque !'),
