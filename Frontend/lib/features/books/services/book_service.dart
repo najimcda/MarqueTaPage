@@ -1,44 +1,45 @@
+import 'dart:convert';
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../core/services/api_config.dart';
 import '../models/book.dart';
 
 class BookService {
-  // Identifiant fictif de l'utilisateur connecté.
-  static const int _currentUserId = 1;
+  static const FlutterSecureStorage _storage =
+  FlutterSecureStorage();
 
-
-  final List<Book> _books = [
-    const Book(
-      id: 1,
-      title: 'Les Misérables',
-      author: 'Victor Hugo',
-      isbn: '9782253096344',
-      publisher: 'Le Livre de Poche',
-      publicationYear: 1862,
-      userId: 1,
-      cover: 'https://covers.openlibrary.org/b/isbn/9782253096344-L.jpg',
-    ),
-    const Book(
-      id: 2,
-      title: 'L’Étranger',
-      author: 'Albert Camus',
-      isbn: '9782070360024',
-      publisher: 'Gallimard',
-      publicationYear: 1942,
-      userId: 1,
-      cover: 'https://covers.openlibrary.org/b/isbn/9782070360024-L.jpg',
-    ),
-    const Book(
-      id: 3,
-      title: 'Le Petit Prince',
-      author: 'Antoine de Saint-Exupéry',
-      userId: 2,
-    ),
-  ];
+  static const String _tokenKey = 'auth_token';
 
   Future<List<Book>> getBooksForCurrentUser() async {
-    await Future.delayed(const Duration(milliseconds: 500));
+    final token = await _storage.read(key: _tokenKey);
 
-    return _books
-        .where((book) => book.userId == _currentUserId)
+    if (token == null || token.isEmpty) {
+      throw Exception('Aucun utilisateur connecté.');
+    }
+
+    final response = await http.get(
+      Uri.parse('${ApiConfig.baseUrl}/api/books'),
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 401) {
+      throw Exception('Session expirée. Veuillez vous reconnecter.');
+    }
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        'Impossible de récupérer les livres (${response.statusCode})',
+      );
+    }
+
+    final List<dynamic> data = jsonDecode(response.body);
+
+    return data
+        .map((json) => Book.fromJson(json as Map<String, dynamic>))
         .toList();
   }
 }

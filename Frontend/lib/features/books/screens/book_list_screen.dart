@@ -66,7 +66,10 @@ class _BookListScreenState extends State<BookListScreen> {
                 children: [
                   Text(
                     'Bonjour ${_firstName ?? ''} !',
-                    style: Theme.of(context).textTheme.headlineMedium,
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: AppColors.coral,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 6),
                 ],
