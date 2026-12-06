@@ -1,4 +1,5 @@
 
+import 'package:marquetapage/core/theme/app.colors.dart';
 import 'package:marquetapage/features/auth/screens/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -52,6 +53,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             return Row(
               children: [
                 NavigationRail(
+                  backgroundColor: AppColors.yellow,
+                  indicatorColor: AppColors.primary,
                   selectedIndex: _selectedIndex,
                   onDestinationSelected: (index) {
                     setState(() {
@@ -109,6 +112,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           }
 
           return NavigationBar(
+            backgroundColor: AppColors.yellow,
+            indicatorColor: AppColors.primary,
             selectedIndex: _selectedIndex,
             onDestinationSelected: (index) {
               setState(() {
