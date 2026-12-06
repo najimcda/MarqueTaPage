@@ -22,6 +22,9 @@ public class Book {
   private String title;
 
   @Column(nullable = false)
+  private String cover;
+
+  @Column(nullable = false)
   private String author;
 
   @Column( length = 13)
