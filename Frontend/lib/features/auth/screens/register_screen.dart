@@ -20,6 +20,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
 
   // CONTRÔLEURS
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -32,12 +34,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   void dispose() {
+    _firstNameController.dispose();
+    _lastNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   // INSCRIPTION
+
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -47,21 +52,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     try {
       final success = await _authService.register(
+        firstName: _firstNameController.text,
+        lastName: _lastNameController.text,
         email: _emailController.text,
         password: _passwordController.text,
       );
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            success
-                ? 'Votre compte a bien été créé !'
-                : 'Cette adresse e-mail est déjà utilisée.',
+      if (success) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Votre compte a bien été créé !'),
           ),
-        ),
-      );
+        );
+
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const LoginScreen(),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Identifiants invalides'),
+          ),
+        );
+      }
     } catch (e) {
       if (!mounted) return;
 
@@ -80,6 +98,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       }
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -120,6 +139,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(height: 28),
 
                     AppTextField(
+                      label: 'Prénom',
+                      hint: 'Ton prénom',
+                      controller: _firstNameController,
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Le prénom est obligatoire.';
+                        }
+                        return null;
+                      },
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    AppTextField(
+                      label: 'Nom',
+                      hint: 'Ton nom',
+                      controller: _lastNameController,
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Le nom est obligatoire.';
+                        }
+                        return null;
+                      },
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    AppTextField(
                       label: 'Adresse e-mail',
                       hint: 'exemple@email.com',
                       controller: _emailController,
@@ -149,6 +196,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Le mot de passe est obligatoire.';
+                        }
+
+                        if (value.length < 8 || value.length > 64) {
+                          return 'Le mot de passe doit contenir entre 8 et 64 caractères.';
                         }
 
                         return null;
