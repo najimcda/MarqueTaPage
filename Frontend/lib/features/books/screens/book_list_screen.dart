@@ -150,7 +150,7 @@ class _BookListScreenState extends State<BookListScreen> {
                             book.cover!,
                             height: 180,
                             fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) {
+                            errorBuilder: (_, _, _) {
                               return const Icon(
                                 Icons.menu_book,
                                 size: 80,
@@ -212,13 +212,14 @@ class _BookListScreenState extends State<BookListScreen> {
                             },
                           );
 
+                          if (!dialogContext.mounted) return;
                           if (confirmed != true) return;
 
                           try {
                             // Supprimer le livre via l'API
                             await _bookService.deleteBook(book.id);
 
-                            if (!mounted) return;
+                            if (!dialogContext.mounted) return;
 
                             // Fermer la fenêtre des détails
                             Navigator.pop(dialogContext);
@@ -228,7 +229,7 @@ class _BookListScreenState extends State<BookListScreen> {
 
                             if (!mounted) return;
 
-                            ScaffoldMessenger.of(context).showSnackBar(
+                            ScaffoldMessenger.of(this.context).showSnackBar(
                               const SnackBar(
                                 content: Text('Livre supprimé de ta collection !'),
                               ),
@@ -236,7 +237,7 @@ class _BookListScreenState extends State<BookListScreen> {
                           } catch (e) {
                             if (!mounted) return;
 
-                            ScaffoldMessenger.of(context).showSnackBar(
+                            ScaffoldMessenger.of(this.context).showSnackBar(
                               SnackBar(
                                 content: Text('Erreur lors de la suppression : $e'),
                               ),
