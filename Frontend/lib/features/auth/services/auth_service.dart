@@ -1,49 +1,123 @@
-class AuthService {
-  // Comptes fictifs conservés en mémoire.
-  static final Map<String, String> _users = {};
+import 'dart:convert';
 
-  Object? get currentUserId => null;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
+
+import '../../../core/services/api_config.dart';
+
+class AuthService {
+  static const FlutterSecureStorage _storage =
+  FlutterSecureStorage();
+
+  static const String _tokenKey = 'auth_token';
+
+  String? _currentUserId;
+
+  String? get currentUserId => _currentUserId;
 
   Future<bool> register({
+    required String firstName,
+    required String lastName,
     required String email,
     required String password,
   }) async {
-    // Simule un petit délai réseau.
-    await Future.delayed(const Duration(milliseconds: 500));
+    final response = await http.post(
+      Uri.parse('${ApiConfig.baseUrl}/api/auth/register'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'firstName': firstName.trim(),
+        'lastName': lastName.trim(),
+        'email': email.trim(),
+        'password': password,
+      }),
+    );
 
-    final normalizedEmail = email.trim().toLowerCase();
+    if (response.statusCode == 201) {
+      return true;
+    }
 
-    // Vérifie si l'adresse existe déjà.
-    if (_users.containsKey(normalizedEmail)) {
+    if (response.statusCode == 409) {
       return false;
     }
 
-    // Enregistre le compte fictif.
-    _users[normalizedEmail] = password;
-
-    return true;
+    throw Exception(
+      'Erreur lors de l’inscription (${response.statusCode})',
+    );
   }
 
   Future<bool> login({
     required String email,
     required String password,
   }) async {
-    await Future.delayed(const Duration(milliseconds: 500));
+    final response = await http.post(
+      Uri.parse('${ApiConfig.baseUrl}/api/auth/login'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'email': email.trim(),
+        'password': password,
+      }),
+    );
 
-    final normalizedEmail = email.trim().toLowerCase();
-
-    if (!_users.containsKey(normalizedEmail)) {
+    if (response.statusCode == 401) {
       return false;
     }
 
-    final passwordIsCorrect = _users[normalizedEmail] == password;
-
-    if (passwordIsCorrect) {
+    if (response.statusCode != 200) {
+      throw Exception(
+        'Erreur lors de la connexion (${response.statusCode})',
+      );
     }
 
-    return passwordIsCorrect;
+    final data = jsonDecode(response.body) as Map<String, dynamic>;
+    final token = data['token'] as String?;
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Le serveur n’a pas renvoyé de token.');
+    }
+
+    await _storage.write(key: _tokenKey, value: token);
+
+    return true;
   }
 
-  void logout() {
+  Future<Map<String, dynamic>> getCurrentUser() async {
+    final token = await _storage.read(key: _tokenKey);
+
+    if (token == null) {
+      throw Exception('Aucun utilisateur connecté.');
+    }
+
+    final response = await http.get(
+      Uri.parse('${ApiConfig.baseUrl}/api/auth/me'),
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 401) {
+      await logout();
+      throw Exception('Session expirée. Veuillez vous reconnecter.');
+    }
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        'Impossible de récupérer le profil (${response.statusCode})',
+      );
+    }
+
+    final user = jsonDecode(response.body) as Map<String, dynamic>;
+    _currentUserId = user['id']?.toString();
+
+    return user;
+  }
+
+  Future<void> logout() async {
+    await _storage.delete(key: _tokenKey);
+    _currentUserId = null;
+  }
+
+  Future<bool> isLoggedIn() async {
+    final token = await _storage.read(key: _tokenKey);
+    return token != null && token.isNotEmpty;
   }
 }

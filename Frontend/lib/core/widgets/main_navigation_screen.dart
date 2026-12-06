@@ -30,8 +30,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     'Notifications',
   ];
 
-  void _logout() {
-    AuthService().logout();
+  Future<void> _logout() async {
+    await AuthService().logout();
+
+    if (!mounted) return;
 
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(
