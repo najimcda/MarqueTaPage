@@ -104,7 +104,8 @@ class BorrowedService {
   }
 
   Future<List<Borrowed>> upcoming() async {
-    final r = await http.get(_uri('/api/notifications'), headers: await _headers());
+    final r = await http.get(_uri('/api/borrowed/upcoming'),
+        headers: await _headers());
     return _list(_handle(r, 'Impossible de récupérer les alertes'));
   }
 }

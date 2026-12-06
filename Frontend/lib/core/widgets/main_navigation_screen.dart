@@ -1,9 +1,9 @@
-
 import 'package:marquetapage/core/theme/app.colors.dart';
 import 'package:marquetapage/features/auth/screens/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import  '../../features/borrowed/screens/borrowed_screen.dart';
 import '../../features/books/screens/book_list_screen.dart';
+import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/auth/services/auth_service.dart';
 import 'app_header.dart';
 
@@ -18,10 +18,12 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _pages = [
-    const BookListScreen(),
+  late final List<Widget> _pages = [
+    BookListScreen(
+      onOpenAlerts: () => setState(() => _selectedIndex = 2),
+    ),
     const BorrowedScreen(),
-    const Center(child: Text('Mes notifications')),
+    const NotificationsScreen(),
   ];
 
   final List<String> _titles = [
