@@ -146,6 +146,8 @@ Les fonctionnalités principales de l'application sont les suivantes :
 
 -   Pas de gestion de compte administrateur.
 
+-   Pas de profil utilisateur.
+
 ## 4. Contenu du site
 
 ### 4.1. Arborescence du site
@@ -198,25 +200,23 @@ L'application sera organisée autour d'un système de navigation simple permetta
 
 Cette page permet à un nouvel utilisateur de créer son compte. Elle contient :
 
-#### Une adresse e-mail.
+-   Une adresse e-mail.
 
 -   Un mot de passe.
 
-#### Une confirmation du mot de passe.
-
 -   Un bouton d'inscription.
 
-#### Un lien vers la page de connexion.
+-   Un lien vers la page de connexion.
 
 ### Page de connexion
 
 Cette page permet à un utilisateur existant d'accéder à son compte. Elle contient :
 
-#### Une adresse e-mail.
+-   Une adresse e-mail.
 
 -   Un mot de passe.
 
-#### Un bouton de connexion.
+-   Un bouton de connexion.
 
 -   Un lien vers la page d'inscription.
 
@@ -224,47 +224,49 @@ Cette page permet à un utilisateur existant d'accéder à son compte. Elle cont
 
 Cette page constitue le point d'entrée de l'application après authentification. Elle contient :
 
-#### Le nom et le logo de l'application.
+-   Le nom et le logo de l'application.
 
 -   Un accès à « Ma collection ».
 
-#### Un accès à « Mes emprunts ».
+-   Un accès à « Mes emprunts ».
 
 -   Un accès aux notifications.
 
-#### Un accès à la déconnexion.
+-   Un accès à la déconnexion.
 
 ### Page « Ma collection »
 
 Cette page permet de consulter les livres possédés par l'utilisateur. Elle contient :
 
-#### Une barre de recherche par titre ou auteur.
+-   Une barre de recherche par titre ou auteur.
 
 -   La liste des livres enregistrés.
 
-#### Le titre et l'auteur de chaque livre.
+-   Le titre et l'auteur de chaque livre.
 
 -   Un bouton permettant d'ajouter un livre.
 
-#### Un accès aux détails de chaque livre.
+-   Un accès aux détails de chaque livre.
 
 ### Page de détail d'un livre
 
 Cette page affiche les informations d'un livre :
 
-#### Titre.
+-   Titre.
 
 -   Auteur.
 
-#### ISBN (facultatif).
+-   ISBN (facultatif).
+
+-   Couverture (facultatif).
 
 -   Éditeur (facultatif).
 
-#### Année de publication (facultative).
+-   Année de publication (facultative).
 
 Elle propose également les actions suivantes :
 
-#### Modifier le livre.
+-   Modifier le livre.
 
 -   Supprimer le livre.
 
@@ -280,25 +282,25 @@ Cette page permet de consulter les livres empruntés par l'utilisateur. Elle con
 
 -   Le titre du livre.
 
-#### L'auteur.
+-   L'auteur.
 
 -   La date d'emprunt.
 
-#### La date prévue de retour.
+-   La date prévue de retour.
 
 -   Un accès aux détails de chaque emprunt.
 
-#### Un bouton permettant d'ajouter un emprunt.
+-   Un bouton permettant d'ajouter un emprunt.
 
 ### Page d'ajout d'un emprunt
 
 Cette page contient un formulaire indépendant de la collection personnelle. Les champs sont :
 
-#### Titre du livre.
+-   Titre du livre.
 
 -   Auteur.
 
-#### Date d'emprunt.
+-   Date d'emprunt.
 
 -   Date prévue de retour.
 
@@ -308,7 +310,7 @@ La date effective de retour sera renseignée automatiquement lorsque l'utilisate
 
 Cette page permet de consulter les informations d'un emprunt et de :
 
-#### Modifier ses informations.
+-   Modifier ses informations.
 
 -   Enregistrer le retour du livre.
 
@@ -324,7 +326,7 @@ Les principaux parcours utilisateurs sont les suivants :
 **Parcours 3 -- Ajouter un livre** Accueil → Ma collection → Ajouter un livre → Remplir le formulaire → Enregistrer → Retour à la collection.  
 **Parcours 4 -- Modifier un livre** Accueil → Ma collection → Sélection d'un livre → Modifier → Enregistrer les modifications.     **Parcours 5 -- Supprimer un livre** Accueil → Ma collection → Sélection d'un livre → Supprimer → Confirmation.   
 **Parcours 6 -- Ajouter un emprunt** Accueil → Mes emprunts → Ajouter un emprunt → Remplir le formulaire → Enregistrer → Retour aux emprunts.   
-**Parcours 7 -- Enregistrer un retour** Accueil → Mes emprunts → Sélection d'un emprunt → Enregistrer le retour → Confirmation.  **Parcours 8 -- Consulter les notifications** Accueil → Notifications → Liste des alertes → Consultation d'une alerte.  
+**Parcours 7 -- Enregistrer un retour** Accueil → Mes emprunts → Sélection d'un emprunt → Enregistrer le retour → Confirmation.    **Parcours 8 -- Consulter les notifications** Accueil → Notifications → Liste des alertes → Consultation d'une alerte.  
 
 ## 5. Description fonctionnelle
 
@@ -693,11 +695,9 @@ Sécurité :
 
 -   BCrypt pour le hachage des mots de passe.
 
--   JWT pour la gestion de l'authentification, si cette solution est
+-   JWT pour la gestion de l'authentification.
 
-retenue.
-
--   Vérification de l'identité de l'utilisateur pour chaque opération
+-   Vérification de l'identité de l'utilisateur pour chaque opération.
 
 sur les livres et les emprunts.
 
@@ -705,4 +705,4 @@ sur les livres et les emprunts.
 
 Docker :
 
-#### Le projet a été conteneurisé sur Docker afin de permettre sa portabilité.
+-  Le projet a été conteneurisé sur Docker afin de permettre sa portabilité.
