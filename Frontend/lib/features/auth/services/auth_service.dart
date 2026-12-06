@@ -1,7 +1,6 @@
 class AuthService {
   // Comptes fictifs conservés en mémoire.
   static final Map<String, String> _users = {};
-  static String? _currentUserEmail;
 
   Object? get currentUserId => null;
 
@@ -40,13 +39,11 @@ class AuthService {
     final passwordIsCorrect = _users[normalizedEmail] == password;
 
     if (passwordIsCorrect) {
-      _currentUserEmail = normalizedEmail;
     }
 
     return passwordIsCorrect;
   }
 
   void logout() {
-    _currentUserEmail = null;
   }
 }

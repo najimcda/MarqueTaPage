@@ -1,11 +1,8 @@
-import 'package:marquetapage/features/auth/screens/login.screen.dart';
+import 'package:marquetapage/core/theme/app.colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/book.dart';
 import '../services/book_service.dart';
-import '../../../core/widgets/app_header.dart';
-import '../../auth/services/auth_service.dart';
-
 
 class BookListScreen extends StatefulWidget {
   const BookListScreen({super.key});
@@ -39,30 +36,22 @@ class _BookListScreenState extends State<BookListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppHeader(
-        onLogout: () {
-          AuthService().logout();
+    if (_isLoading) {
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
+    }
 
-          Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(
-              builder: (_) => const LoginScreen(),
-            ),
-                (route) => false,
-          );
-        },
-      ),
-
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _books.isEmpty
-          ? const Center(
+    if (_books.isEmpty) {
+      return const Center(
         child: Text(
           'Ta collection est encore vide.\nAjoute ton premier livre !',
           textAlign: TextAlign.center,
         ),
-      )
-          : LayoutBuilder(
+      );
+    }
+
+    return LayoutBuilder(
         builder: (context, constraints) {
           final crossAxisCount =
           constraints.maxWidth >= 900
@@ -78,21 +67,22 @@ class _BookListScreenState extends State<BookListScreen> {
               crossAxisCount: crossAxisCount,
               crossAxisSpacing: 12,
               mainAxisSpacing: 16,
-              childAspectRatio: 0.68,
+              childAspectRatio: 0.62,
             ),
             itemCount: _books.length,
             itemBuilder: (context, index) {
               final book = _books[index];
 
+
               return Card(
                 clipBehavior: Clip.antiAlias,
+                margin: EdgeInsets.zero,
+                color: AppColors.ink,
                 child: InkWell(
                   onTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
-                          'Livre sélectionné : ${book.title}',
-                        ),
+                        content: Text('Livre sélectionné : ${book.title}'),
                       ),
                     );
                   },
@@ -100,39 +90,44 @@ class _BookListScreenState extends State<BookListScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(
-                        child: book.cover != null &&
-                            book.cover!.isNotEmpty
-                            ? Image.network(
-                          book.cover!,
-                          fit: BoxFit.cover,
-                          errorBuilder:
-                              (context, error, stackTrace) {
-                            return const Center(
-                              child: Icon(
-                                Icons.menu_book,
-                                size: 48,
-                              ),
-                            );
-                          },
-                        )
-                            : const Center(
-                          child: Icon(
-                            Icons.menu_book,
-                            size: 48,
+                        child: Container(
+                          color: AppColors.ink,
+                          child: book.cover != null && book.cover!.isNotEmpty
+                              ? Image.network(
+                            book.cover!,
+                            width: double.infinity,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              return const Center(
+                                child: Icon(
+                                  Icons.menu_book,
+                                  size: 48,
+                                  color: AppColors.background,
+                                ),
+                              );
+                            },
+                          )
+                              : const Center(
+                            child: Icon(
+                              Icons.menu_book,
+                              size: 48,
+                              color: AppColors.background,
+                            ),
                           ),
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(8),
+                      Container(
+                        color: AppColors.ink,
+                        padding: const EdgeInsets.all(10),
                         child: Column(
-                          crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               book.title,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
+                                color: AppColors.background,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -141,6 +136,9 @@ class _BookListScreenState extends State<BookListScreen> {
                               book.author,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppColors.background,
+                              ),
                             ),
                           ],
                         ),
@@ -152,7 +150,6 @@ class _BookListScreenState extends State<BookListScreen> {
             },
           );
         },
-      ),
     );
   }
 }

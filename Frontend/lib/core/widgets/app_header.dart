@@ -21,13 +21,17 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       title: Row(
         children: [
-          const Icon(Icons.menu_book, size: 28),
-          const SizedBox(width: 10),
-          Text(
-            'Marque ta Page',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              color: AppColors.background,
-              fontWeight: FontWeight.bold,
+          const Icon(Icons.menu_book, size: 26),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              'Marque ta Page',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                color: AppColors.background,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
