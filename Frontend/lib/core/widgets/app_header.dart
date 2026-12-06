@@ -1,4 +1,5 @@
 
+import 'package:marquetapage/core/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 import '../theme/app.colors.dart';
 
@@ -34,12 +35,9 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
           const SizedBox(width: 10),
           Flexible(
             child: Text(
-              'Marque ta Page',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: AppColors.background,
-                fontWeight: FontWeight.bold,
+              'MarqueTaPage',
+              style: AppTextStyles.h2.copyWith(
+                color: Colors.white,
               ),
             ),
           ),
