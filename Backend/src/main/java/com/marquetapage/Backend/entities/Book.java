@@ -21,6 +21,9 @@ public class Book {
   @Column(nullable = false)
   private String title;
 
+  @Column
+  private String cover;
+
   @Column(nullable = false)
   private String cover;
 
