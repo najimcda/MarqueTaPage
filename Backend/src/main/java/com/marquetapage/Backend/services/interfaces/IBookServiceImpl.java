@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -48,7 +49,16 @@ public class IBookServiceImpl implements IBookService {
   private Book fill(Book book, BookRequest dto) {
     book.setTitle(dto.title());
     book.setAuthor(dto.author());
+    book.setCover(dto.cover());
     book.setIsbn(dto.isbn());
+    book.setPublisher(dto.publisher());
+
+    book.setPublicationYear(
+            dto.publicationYear() != null
+                    ? LocalDateTime.of(dto.publicationYear(), 1, 1, 0, 0)
+                    : null
+    );
+
     return bookRepository.save(book);
   }
 

@@ -1,13 +1,15 @@
-import 'package:material_ui/material_ui.dart';
 
+import 'package:material_ui/material_ui.dart';
 import '../theme/app.colors.dart';
 
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onLogout;
+  final VoidCallback? onBack;
 
   const AppHeader({
     super.key,
     required this.onLogout,
+    this.onBack,
   });
 
   @override
@@ -19,10 +21,17 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: AppColors.primary,
       foregroundColor: AppColors.background,
       elevation: 0,
+      leading: onBack != null
+          ? IconButton(
+        onPressed: onBack,
+        icon: const Icon(Icons.arrow_back),
+        tooltip: 'Retour',
+      )
+          : null,
       title: Row(
         children: [
-          const Icon(Icons.menu_book, size: 26),
-          const SizedBox(width: 8),
+          const Icon(Icons.menu_book, size: 28),
+          const SizedBox(width: 10),
           Flexible(
             child: Text(
               'Marque ta Page',
