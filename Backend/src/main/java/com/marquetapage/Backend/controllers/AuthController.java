@@ -1,6 +1,6 @@
 package com.marquetapage.Backend.controllers;
 
-import com.marquetapage.Backend.dto.TokenResponse;
+import com.marquetapage.Backend.dto.response.TokenResponse;
 import com.marquetapage.Backend.dto.request.LoginRequest;
 import com.marquetapage.Backend.dto.request.RegisterRequest;
 import com.marquetapage.Backend.dto.response.UserResponse;

@@ -7,6 +7,6 @@ public record BookResponse(
         String author,
         String isbn,
         String publisher,
-        Integer publicationYear,
+        java.time.LocalDateTime publicationYear,
         Long userId
 ) {}
