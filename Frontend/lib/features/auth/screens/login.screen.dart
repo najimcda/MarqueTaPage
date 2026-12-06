@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
 import 'register_screen.dart';
-
+import '../../books/screens/book_list_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (_) => const HomeScreen(),
+            builder: (_) => const BookListScreen(),
           ),
         );
       } else {
@@ -198,9 +198,6 @@ class HomeScreen extends StatelessWidget {
             },
           ),
         ],
-      ),
-      body: const Center(
-        child: Text('Bienvenue dans ta bibliothèque !'),
       ),
     );
   }

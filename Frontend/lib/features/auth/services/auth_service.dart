@@ -3,6 +3,8 @@ class AuthService {
   static final Map<String, String> _users = {};
   static String? _currentUserEmail;
 
+  Object? get currentUserId => null;
+
   Future<bool> register({
     required String email,
     required String password,
