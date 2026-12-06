@@ -1,10 +1,10 @@
 import 'package:marquetapage/core/widgets/app_buttons.dart';
 import 'package:marquetapage/core/widgets/app_text_fields.dart';
+import 'package:marquetapage/core/widgets/main_navigation_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
 import 'register_screen.dart';
-
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (_) => const HomeScreen(),
+            builder: (_) => const MainNavigationScreen(),
           ),
         );
       } else {
@@ -198,9 +198,6 @@ class HomeScreen extends StatelessWidget {
             },
           ),
         ],
-      ),
-      body: const Center(
-        child: Text('Bienvenue dans ta bibliothèque !'),
       ),
     );
   }
