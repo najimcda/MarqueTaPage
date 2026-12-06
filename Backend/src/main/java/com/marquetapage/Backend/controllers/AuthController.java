@@ -33,6 +33,8 @@ public class AuthController {
 
     @GetMapping("/me")
     public UserResponse me(@AuthenticationPrincipal Jwt token) {
-        return auth.findById(Long.valueOf(token.getSubject()));
+        String subject = token.getSubject();
+        assert subject != null;
+        return auth.findById(Long.valueOf(subject));
     }
 }

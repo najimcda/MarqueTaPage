@@ -2,7 +2,7 @@ package com.marquetapage.Backend.controllers;
 
 import com.marquetapage.Backend.dto.request.BorrowedRequest;
 import com.marquetapage.Backend.entities.Borrowed;
-import com.marquetapage.Backend.services.BorrowedService;
+import com.marquetapage.Backend.services.interfaces.IBorrowedService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -11,12 +11,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/borrowed")
 public class BorrowedController {
-    private final BorrowedService service;
+    private final IBorrowedService service;
 
-    public BorrowedController(BorrowedService service) { this.service = service; }
+    public BorrowedController(IBorrowedService service) { this.service = service; }
 
     @GetMapping
-    public List<Borrowed> current() { return service.current(); }
+    public List<Borrowed> current() { return service.getCollection(); }
 
     @GetMapping("/{id}")
     public Borrowed get(@PathVariable Long id) { return service.get(id); }

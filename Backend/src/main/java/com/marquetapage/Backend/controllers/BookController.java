@@ -2,7 +2,7 @@ package com.marquetapage.Backend.controllers;
 
 import com.marquetapage.Backend.dto.request.BookRequest;
 import com.marquetapage.Backend.entities.Book;
-import com.marquetapage.Backend.services.BookService;
+import com.marquetapage.Backend.services.interfaces.IBookService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -11,9 +11,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/books")
 public class BookController {
-    private final BookService service;
+    private final IBookService service;
 
-    public BookController(BookService service) { this.service = service; }
+    public BookController(IBookService service) { this.service = service; }
 
     @GetMapping
     public List<Book> list(@RequestParam(defaultValue = "") String search) {

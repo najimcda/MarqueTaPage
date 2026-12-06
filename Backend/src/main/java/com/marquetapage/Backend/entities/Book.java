@@ -1,8 +1,7 @@
 package com.marquetapage.Backend.entities;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -22,9 +21,6 @@ public class Book {
   private String title;
 
   @Column
-  private String cover;
-
-  @Column(nullable = false)
   private String cover;
 
   @Column(nullable = false)
