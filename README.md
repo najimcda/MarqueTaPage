@@ -351,3 +351,15 @@ Le fichier `.env` contient les variables de configuration locales.
 - Utiliser des mots de passe adaptés à l'environnement.
 - Ne pas supprimer les volumes Docker sans avoir vérifié les conséquences sur les données.
 - Vérifier l'état des conteneurs et les logs en cas de problème de démarrage.
+
+#### Sécurisation et stratégie de déploiement
+
+L'application utilise une architecture composée d'un frontend Flutter, d'un backend Java Spring Boot et d'une base de données MariaDB.
+
+Le projet est conteneurisé avec Docker afin de faciliter son installation et son exécution sur différents environnements.
+
+Pour le déploiement en production, l'utilisation de **Caddy** est prévue en tant que reverse proxy. Il permettra notamment de gérer automatiquement les certificats TLS et de sécuriser les communications entre le frontend et l'API via HTTPS.
+
+Cette configuration de production n'a pas encore été mise en œuvre ni testée. Les échanges HTTPS constituent donc une évolution prévue pour le déploiement final.
+
+Des tests n'ont pas pu être mis en place, ni la CI/CD qui seraient également présente pour un déploiement.
