@@ -1,5 +1,4 @@
 package com.marquetapage.Backend.services.interfaces.dao;
 
-public interface ICreate<T, D> {
-  T create(D dto);
-}
+public interface ICreate<T, R>
+{ T create(R request); }

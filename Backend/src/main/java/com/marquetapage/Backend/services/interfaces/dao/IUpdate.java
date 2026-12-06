@@ -1,6 +1,5 @@
 package com.marquetapage.Backend.services.interfaces.dao;
 
-public interface IUpdate<T, D> {
-  T update(String id, D dto);
-
+public interface IUpdate<T, R> {
+  T update(Long id, R request);
 }

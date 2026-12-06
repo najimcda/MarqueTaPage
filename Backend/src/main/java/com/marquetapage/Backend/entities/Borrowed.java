@@ -1,5 +1,7 @@
 package com.marquetapage.Backend.entities;
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
@@ -24,13 +26,13 @@ public class Borrowed {
 
   @Column(nullable = false)
   @CreationTimestamp
-  private LocalDateTime borrowDate;
+  private LocalDate borrowDate;
 
   @Column(nullable = false)
-  private LocalDateTime dueDate;
+  private LocalDate dueDate;
 
-  @Column(nullable = false)
-  private LocalDateTime returnDate;
+  @Column
+  private LocalDate returnDate;
 
   @Column(length = 20,  nullable = false)
   private String status = EnumBorrowStatus.BORROWED.getValue();

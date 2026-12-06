@@ -6,8 +6,10 @@ import com.marquetapage.Backend.services.interfaces.dao.ICreate;
 import com.marquetapage.Backend.services.interfaces.dao.IDelete;
 import com.marquetapage.Backend.services.interfaces.dao.IGetItem;
 
-public interface IUserService extends
-  ICreate<User, RegisterRequest>,
-  IGetItem<User>,
-  IDelete {
+public interface IUserService {
+  User getById(Long id);
+  User getCurrentUser();
 }
+
+
+
