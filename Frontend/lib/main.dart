@@ -1,3 +1,4 @@
+import 'package:marquetapage/features/auth/screens/register_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'core/theme/app_theme.dart';
 
@@ -14,11 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Marque ta Page',
       theme: AppTheme.light,
-      home: const Scaffold(
-        body: Center(
-          child: Text('Marque ta Page'),
-        ),
-      ),
+      home: const RegisterScreen(),
     );
   }
 }
