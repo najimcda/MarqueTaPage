@@ -18,4 +18,21 @@ class Book {
     this.publicationYear,
     required this.userId,
   });
+
+  factory Book.fromJson(Map<String, dynamic> json) {
+    final publicationDate = json['publicationYear'];
+
+    return Book(
+      id: json['id'],
+      title: json['title'],
+      author: json['author'],
+      cover: json['cover'],
+      isbn: json['isbn'],
+      publisher: json['publisher'],
+      publicationYear: publicationDate != null
+          ? DateTime.parse(publicationDate).year
+          : null,
+      userId: json['userId'],
+    );
+  }
 }

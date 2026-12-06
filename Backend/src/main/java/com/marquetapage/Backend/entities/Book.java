@@ -6,7 +6,6 @@ import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -32,8 +31,7 @@ public class Book {
   @Column
   private String publisher;
 
-  @Column(nullable = false)
-  @CreationTimestamp
+  @Column
   private LocalDateTime publicationYear;
 
   @ManyToOne(optional = false)
