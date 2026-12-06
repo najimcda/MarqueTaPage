@@ -6,10 +6,16 @@ import 'package:marquetapage/core/widgets/app_buttons.dart';
 import 'package:marquetapage/core/widgets/app_text_fields.dart';
 import 'package:marquetapage/core/widgets/app_header.dart';
 import 'package:marquetapage/features/books/services/book_service.dart';
+import '../models/book.dart';
 
 
 class BookFormScreen extends StatefulWidget {
-  const BookFormScreen({super.key});
+  final Book? book;
+
+  const BookFormScreen({
+    super.key,
+    this.book,
+  });
 
   @override
   State<BookFormScreen> createState() => _BookFormScreenState();
@@ -27,6 +33,22 @@ class _BookFormScreenState extends State<BookFormScreen> {
   final _yearController = TextEditingController();
 
   bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final book = widget.book;
+
+    if (book != null) {
+      _titleController.text = book.title;
+      _authorController.text = book.author;
+      _coverController.text = book.cover ?? '';
+      _isbnController.text = book.isbn ?? '';
+      _publisherController.text = book.publisher ?? '';
+      _yearController.text = book.publicationYear?.toString() ?? '';
+    }
+  }
 
   @override
   void dispose() {
@@ -47,27 +69,44 @@ class _BookFormScreenState extends State<BookFormScreen> {
     });
 
     try {
-      await _bookService.createBook(
-        title: _titleController.text,
-        author: _authorController.text,
-        cover: _coverController.text.trim().isEmpty
-            ? null
-            : _coverController.text.trim(),
-        isbn: _isbnController.text.trim().isEmpty
-            ? null
-            : _isbnController.text.trim(),
-        publisher: _publisherController.text.trim().isEmpty
-            ? null
-            : _publisherController.text.trim(),
-        publicationYear: _yearController.text.trim().isEmpty
-            ? null
-            : int.parse(_yearController.text.trim()),
-      );
+      final book = widget.book;
+
+      final cover = _coverController.text.trim();
+      final isbn = _isbnController.text.trim();
+      final publisher = _publisherController.text.trim();
+      final year = _yearController.text.trim();
+
+      if (book == null) {
+        await _bookService.createBook(
+          title: _titleController.text,
+          author: _authorController.text,
+          cover: cover.isEmpty ? null : cover,
+          isbn: isbn.isEmpty ? null : isbn,
+          publisher: publisher.isEmpty ? null : publisher,
+          publicationYear: year.isEmpty ? null : int.parse(year),
+        );
+      } else {
+        await _bookService.updateBook(
+          id: book.id,
+          title: _titleController.text,
+          author: _authorController.text,
+          cover: cover.isEmpty ? null : cover,
+          isbn: isbn.isEmpty ? null : isbn,
+          publisher: publisher.isEmpty ? null : publisher,
+          publicationYear: year.isEmpty ? null : int.parse(year),
+        );
+      }
 
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Livre ajouté à ta collection !')),
+        SnackBar(
+          content: Text(
+            book == null
+                ? 'Livre ajouté à ta collection !'
+                : 'Livre modifié avec succès !',
+          ),
+        ),
       );
 
       Navigator.pop(context, true);
@@ -124,7 +163,9 @@ class _BookFormScreenState extends State<BookFormScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Un nouveau livre dans ta collection !',
+                        widget.book == null
+                            ? 'Un nouveau livre dans ta collection !'
+                            : 'Modifier les informations du livre',
                         style: Theme.of(context)
                             .textTheme.headlineSmall
                             ?.copyWith(
@@ -203,7 +244,9 @@ class _BookFormScreenState extends State<BookFormScreen> {
                       const SizedBox(height: 28),
 
                       AppButton(
-                        label: 'Ajouter le livre',
+                        label: widget.book == null
+                            ? 'Ajouter le livre'
+                            : 'Enregistrer les modifications',
                         isLoading: _isLoading,
                         onPressed: _submitForm,
                       ),
