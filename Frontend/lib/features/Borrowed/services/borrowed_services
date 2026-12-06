@@ -1,0 +1,57 @@
+mport '../api.dart';
+import '../models/borrowed.dart';
+
+class BorrowedService {
+  static const _base = '/api/borrowed';
+
+
+  static Future<List<Borrowed>> getCollection() async {
+    final data = await Api.get(_base) as List<dynamic>;
+    return data.map((e) => Borrowed.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+
+  static Future<Borrowed> get(int id) async =>
+      Borrowed.fromJson(await Api.get('$_base/$id') as Map<String, dynamic>);
+
+
+  static Future<Borrowed> create({
+    required String title,
+    required String author,
+    required DateTime borrowDate,
+    required DateTime dueDate,
+  }) async {
+    final data = await Api.post(
+      _base,
+      Borrowed.toRequest(
+          title: title, author: author, borrowDate: borrowDate, dueDate: dueDate),
+    );
+    return Borrowed.fromJson(data as Map<String, dynamic>);
+  }
+
+
+  static Future<Borrowed> update(
+    int id, {
+    required String title,
+    required String author,
+    required DateTime borrowDate,
+    required DateTime dueDate,
+  }) async {
+    final data = await Api.put(
+      '$_base/$id',
+      Borrowed.toRequest(
+          title: title, author: author, borrowDate: borrowDate, dueDate: dueDate),
+    );
+    return Borrowed.fromJson(data as Map<String, dynamic>);
+  }
+
+
+  static Future<Borrowed> giveBack(int id) async =>
+      Borrowed.fromJson(await Api.post('$_base/$id/return') as Map<String, dynamic>);
+
+
+  static Future<List<Borrowed>> upcoming() async {
+    final data = await Api.get('/api/notifications') as List<dynamic>;
+    return data.map((e) => Borrowed.fromJson(e as Map<String, dynamic>)).toList();
+  }
+}
