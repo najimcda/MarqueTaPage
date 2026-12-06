@@ -2,7 +2,7 @@
 import 'package:marquetapage/core/theme/app.colors.dart';
 import 'package:marquetapage/features/auth/screens/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
-
+import  '../../features/borrowed/screens/borrowed_screen.dart';
 import '../../features/books/screens/book_list_screen.dart';
 import '../../features/auth/services/auth_service.dart';
 import 'app_header.dart';
@@ -20,7 +20,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   final List<Widget> _pages = [
     const BookListScreen(),
-    const Center(child: Text('Mes emprunts')),
+    const BorrowedScreen(),
     const Center(child: Text('Mes notifications')),
   ];
 
